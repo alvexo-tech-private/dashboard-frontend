@@ -22,7 +22,7 @@ jobs:
         run: npm ci
 
       - name: Build Angular app
-        run: ng build --configuration production --base-href /admindashboard/
+        run: npx ng build --configuration production --base-href /admindashboard/
 
       - name: Copy build output to EC2
         uses: appleboy/scp-action@v0.1.7
