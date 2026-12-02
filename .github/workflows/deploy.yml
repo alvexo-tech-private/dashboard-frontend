@@ -24,13 +24,21 @@ jobs:
       - name: Build Angular app
         run: npx ng build --configuration production --base-href /admindashboard/
 
+      # The deploy script copies the top of the uploaded folder to the web root, so upload the
+      # contents of the Angular "browser" folder (index.html at the top), not dist/<project>/browser/.
+      - name: Collect files to deploy
+        run: |
+          mkdir -p site
+          cp -r dist/dashboard-frontend/browser/. site/
+          test -f site/index.html
+
       - name: Copy build output to EC2
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.EC2_HOST }}
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
-          source: "dist/**"
+          source: "site/**"
           target: "/home/ec2-user/admindashboard-temp/"
           strip_components: 1
 
@@ -48,8 +56,4 @@ jobs:
           command_timeout: 5m
           envs: DEPLOYED_BRANCH,COMMIT_HASH,COMMIT_AUTHOR,COMMIT_MSG
           script: |
-            echo "--- disk"; df -h / /home /var/www 2>/dev/null | sort -u
-            echo "--- uploaded build"; find ~/admindashboard-temp -maxdepth 4 2>/dev/null | head -20
-            echo "--- deploy script copy lines"; grep -nE "temp|cp |rsync|index.html|SRC|SOURCE|DIST" /opt/deploy-admindashboard.sh
             bash /opt/deploy-admindashboard.sh
-            echo "--- after deploy"; ls -la /var/www/html/admindashboard | head -10
