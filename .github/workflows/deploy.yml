@@ -48,4 +48,8 @@ jobs:
           command_timeout: 5m
           envs: DEPLOYED_BRANCH,COMMIT_HASH,COMMIT_AUTHOR,COMMIT_MSG
           script: |
+            echo "--- disk"; df -h / /home /var/www 2>/dev/null | sort -u
+            echo "--- uploaded build"; find ~/admindashboard-temp -maxdepth 4 2>/dev/null | head -20
+            echo "--- deploy script copy lines"; grep -nE "temp|cp |rsync|index.html|SRC|SOURCE|DIST" /opt/deploy-admindashboard.sh
             bash /opt/deploy-admindashboard.sh
+            echo "--- after deploy"; ls -la /var/www/html/admindashboard | head -10
