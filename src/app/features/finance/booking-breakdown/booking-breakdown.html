@@ -62,6 +62,26 @@
         </mat-card>
       }
 
+      @if (d.cancellation; as x) {
+        <mat-card class="detail-card">
+          <h3 class="first">Cancellation</h3>
+          <dl class="kv">
+            <dt>Cancellation ID</dt><dd class="mono">{{ x.cancellationId || '—' }}</dd>
+            <dt>Type</dt>
+            <dd>
+              <span class="status-chip" [class]="x.cancellationType">
+                {{ x.cancellationType === 'ELIGIBLE' ? 'ELIGIBLE – REFUND' : 'INELIGIBLE – NO REFUND' }}
+              </span>
+            </dd>
+            <dt>Cancelled by</dt><dd>{{ x.cancelledBy === 'RIDER' ? 'Rider' : x.cancelledBy === 'WORKSHOP' ? 'Workshop' : x.cancelledBy }}</dd>
+            <dt>Reason</dt><dd>{{ x.reason || '—' }}</dd>
+            <dt>Cancelled on</dt><dd>{{ x.cancelledAt ? (x.cancelledAt | date: 'd MMM y, h:mm a') : '—' }}</dd>
+            <dt>Payment status</dt>
+            <dd>{{ d.payment ? (d.payment.status === 'COMPLETED' ? 'PAID' : d.payment.status.replace('_', ' ')) : 'No payment' }}</dd>
+          </dl>
+        </mat-card>
+      }
+
       <mat-card class="detail-card">
         <h3 class="first">Refund</h3>
         @if (d.refunds.length === 0) {

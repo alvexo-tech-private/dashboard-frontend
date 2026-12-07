@@ -56,6 +56,8 @@ td.amount, th.amount { text-align: right; white-space: nowrap; font-variant-nume
   &.PENDING, &.AWAITING_PAYOUT, &.PROCESSING { background: #fff4e5; color: #b54708; }
   &.COMPLETED, &.PAID, &.REFUNDED { background: #e7f6ec; color: #067647; }
   &.FAILED, &.EXCEPTION, &.ON_HOLD { background: #fdecec; color: #b42318; }
+  &.ELIGIBLE { background: #e7f6ec; color: #067647; }
+  &.INELIGIBLE { background: #fff4e5; color: #b54708; }
 }
 
 .detail-card {

@@ -143,6 +143,7 @@ export interface BookingFinance {
   refunds: RefundDetail[];
   settlement: BookingSettlement | null;
   exception: string | null;
+  cancellation: CancellationDetail | null;
 }
 
 export interface OfflineClosureRequest {
@@ -179,6 +180,24 @@ export interface TransactionRow {
   cashfreePaymentId: string | null;
   /** Cashfree refund id, once a refund was sent / completed. */
   cashfreeRefundId: string | null;
+  /** Rider payment: PAID, REFUNDED, PARTIALLY_REFUNDED or NO_PAYMENT (an ineligible cancellation leaves it PAID). */
+  paymentStatus: string | null;
+  /** Cancellation ID (e.g. CXL-20261207-000123) for cancelled bookings. */
+  cancellationId: string | null;
+  /** ELIGIBLE (refund triggered) or INELIGIBLE (no refund). */
+  cancellationType: CancellationType | null;
+}
+
+export type CancellationType = 'ELIGIBLE' | 'INELIGIBLE';
+
+/** A booking's cancellation: Cancellation ID, eligible / ineligible, who and why. */
+export interface CancellationDetail {
+  cancellationId: string | null;
+  cancellationType: CancellationType;
+  cancelledBy: string;
+  reason: string | null;
+  eligibilityResult: string | null;
+  cancelledAt: string | null;
 }
 
 export interface TransactionPage {
