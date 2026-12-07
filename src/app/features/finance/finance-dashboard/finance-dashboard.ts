@@ -161,6 +161,11 @@ export class FinanceDashboard {
     return status.replace(/_/g, ' ');
   }
 
+  /** Eligible cancellations trigger a refund; ineligible ones leave the payment PAID. */
+  cancellationTypeLabel(type: string | null): string {
+    return type === 'ELIGIBLE' ? 'Eligible – refund' : type === 'INELIGIBLE' ? 'Ineligible – no refund' : '';
+  }
+
   /** Why a ₹0 booking has no payment (shown under the NO PAYMENT chip). */
   noPaymentReason(detail: string): string {
     switch (detail) {
