@@ -184,11 +184,11 @@ export interface TransactionRow {
   paymentStatus: string | null;
   /** Cancellation ID (e.g. CXL-20261207-000123) for cancelled bookings. */
   cancellationId: string | null;
-  /** ELIGIBLE (refund triggered) or INELIGIBLE (no refund). */
+  /** ELIGIBLE (refund triggered), INELIGIBLE (no refund) or NOT_APPLICABLE (nothing to refund). */
   cancellationType: CancellationType | null;
 }
 
-export type CancellationType = 'ELIGIBLE' | 'INELIGIBLE';
+export type CancellationType = 'ELIGIBLE' | 'INELIGIBLE' | 'NOT_APPLICABLE';
 
 /** A booking's cancellation: Cancellation ID, eligible / ineligible, who and why. */
 export interface CancellationDetail {

@@ -57,8 +57,8 @@
       <div class="filters">
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
           <mat-icon matPrefix>tag</mat-icon>
-          <mat-label>Booking / Cashfree ID</mat-label>
-          <input matInput placeholder="1888-TN-0017 or Cashfree ID" [value]="bookingIdInput()"
+          <mat-label>Booking / Cancellation / Cashfree ID</mat-label>
+          <input matInput placeholder="1888-TN-0017, CXL-… or Cashfree ID" [value]="bookingIdInput()"
                  (input)="bookingIdInput.set($any($event.target).value)" (keyup.enter)="search()" />
         </mat-form-field>
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">

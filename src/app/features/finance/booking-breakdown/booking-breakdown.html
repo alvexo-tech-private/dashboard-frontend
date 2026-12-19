@@ -70,7 +70,7 @@
             <dt>Type</dt>
             <dd>
               <span class="status-chip" [class]="x.cancellationType">
-                {{ x.cancellationType === 'ELIGIBLE' ? 'ELIGIBLE – REFUND' : 'INELIGIBLE – NO REFUND' }}
+                {{ x.cancellationType === 'ELIGIBLE' ? 'ELIGIBLE – REFUND' : x.cancellationType === 'INELIGIBLE' ? 'INELIGIBLE – NO REFUND' : 'NOTHING TO REFUND' }}
               </span>
             </dd>
             <dt>Cancelled by</dt><dd>{{ x.cancelledBy === 'RIDER' ? 'Rider' : x.cancelledBy === 'WORKSHOP' ? 'Workshop' : x.cancelledBy }}</dd>
@@ -85,7 +85,7 @@
       <mat-card class="detail-card">
         <h3 class="first">Refund</h3>
         @if (d.refunds.length === 0) {
-          <p class="muted">{{ d.bookingStatus === 'CANCELLED' ? 'Cancelled without a refund (not eligible under the cancellation rules).' : 'No refund.' }}</p>
+          <p class="muted">{{ d.cancellation?.cancellationType === 'NOT_APPLICABLE' ? 'Nothing to refund.' : d.bookingStatus === 'CANCELLED' ? 'Cancelled without a refund (not eligible under the cancellation rules).' : 'No refund.' }}</p>
         } @else {
           @for (r of d.refunds; track $index) {
             <dl class="kv refund">
